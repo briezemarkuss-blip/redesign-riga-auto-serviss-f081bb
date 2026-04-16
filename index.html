@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Riga Auto Serviss | Auto Repair Riga, Latvia</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Urbanist (heading) & Work Sans (body) -->
+    <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@600;700&family=Work+Sans:wght@400;500&display=swap" rel="stylesheet">
+    <!-- GSAP & ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: 'Work Sans', system-ui, sans-serif;
+      }
+      h1, h2, h3, .font-urbanist {
+        font-family: 'Urbanist', system-ui, sans-serif;
+      }
+    </style>
+  </head>
+  <body class="bg-gray-50 text-gray-900">
+    <!-- Navigation -->
+    <header class="absolute inset-x-0 top-0 z-50 bg-white/80 backdrop-blur">
+      <nav class="mx-auto flex max-w-7xl items-center justify-between p-4 md:px-8" aria-label="Global">
+        <div class="flex flex-1">
+          <a href="#hero" class="font-urbanist font-bold text-xl tracking-tight text-blue-800 hover:text-blue-600 transition">
+            Riga Auto Serviss
+          </a>
+        </div>
+        <div class="flex md:hidden">
+          <button id="nav-toggle" type="button" class="inline-flex items-center justify-center rounded-md p-2 text-slate-700 hover:bg-blue-50 focus:outline-none focus:ring-2 focus:ring-blue-200">
+            <span class="sr-only">Open main menu</span>
+            <svg class="h-7 w-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 6h18M3 12h18M3 18h18"/>
+            </svg>
+          </button>
+        </div>
+        <div class="hidden md:flex md:gap-x-8 font-medium text-sm">
+          <a href="#services" class="text-slate-700 hover:text-blue-700 transition">Services</a>
+          <a href="#about" class="text-slate-700 hover:text-blue-700 transition">About</a>
+          <a href="#contact" class="text-slate-700 hover:text-blue-700 transition">Contact</a>
+        </div>
+        <div class="hidden md:flex flex-1 justify-end">
+          <a href="#contact" class="inline-block rounded-lg bg-blue-700 px-4 py-2 text-white font-semibold shadow hover:bg-blue-800 transition">Book Appointment</a>
+        </div>
+      </nav>
+      <!-- Mobile menu -->
+      <div id="nav-menu" class="md:hidden fixed inset-0 bg-white bg-opacity-98 z-50 flex flex-col px-6 py-6 gap-4 hidden">
+        <div class="flex justify-between items-center mb-2">
+          <span class="font-urbanist font-bold text-xl text-blue-800">Riga Auto Serviss</span>
+          <button id="nav-close" class="p-2 rounded hover:bg-gray-100">
+            <svg class="h-7 w-7 text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+        <a href="#services" class="py-2 text-slate-700 hover:text-blue-700 transition">Services</a>
+        <a href="#about" class="py-2 text-slate-700 hover:text-blue-700 transition">About</a>
+        <a href="#contact" class="py-2 text-slate-700 hover:text-blue-700 transition">Contact</a>
+        <a href="#contact" class="mt-4 inline-block rounded-lg bg-blue-700 px-4 py-2 text-white font-semibold shadow hover:bg-blue-800 transition">Book Appointment</a>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <section id="hero" class="pt-28 pb-8 bg-white">
+      <div class="max-w-7xl mx-auto flex flex-col-reverse md:flex-row items-center gap-8 px-4 md:px-8">
+        <div class="md:w-1/2" data-fade>
+          <h1 class="font-urbanist text-4xl sm:text-5xl font-bold tracking-tight text-slate-900 mb-5">
+            Reliable Auto Repair in Riga
+          </h1>
+          <p class="text-lg text-slate-700 mb-8 max-w-lg">
+            Riga Auto Serviss is your trusted partner for expert car repairs and maintenance.<br>
+            Modern equipment, certified professionals, and quick turnaround—so you can get back on the road, confidently.
+          </p>
+          <div class="flex gap-4">
+            <a href="#contact" class="rounded-lg bg-blue-700 px-6 py-3 text-base font-semibold text-white shadow hover:bg-blue-800 transition">
+              Book Appointment
+            </a>
+            <a href="#services" class="rounded-lg bg-zinc-100 px-6 py-3 text-base font-semibold text-blue-800 hover:bg-zinc-200 transition border border-zinc-200">
+              Our Services
+            </a>
+          </div>
+        </div>
+        <div class="md:w-1/2 flex justify-center" data-fade>
+          <img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=800&q=80"
+               alt="Auto mechanic working"
+               class="w-full max-w-md h-72 sm:h-96 object-cover rounded-xl shadow-md">
+        </div>
+      </div>
+    </section>
+
+    <!-- Feature / Services -->
+    <section id="services" class="bg-white py-20 sm:py-28 border-t border-slate-100">
+      <div class="max-w-7xl mx-auto px-4 md:px-8">
+        <div class="max-w-2xl mx-auto text-center mb-12" data-fade>
+          <h2 class="font-urbanist text-3xl sm:text-4xl font-bold text-slate-900 mb-2">Comprehensive Auto Services</h2>
+          <p class="text-lg text-slate-700">From precise diagnostics to full repair, we handle cars of all makes and ages in Riga with care and expertise. Safety, quality, and honesty—guaranteed.</p>
+        </div>
+        <div class="mx-auto mt-10 grid max-w-2xl grid-cols-1 gap-y-10 sm:mt-14 lg:grid-cols-3 lg:max-w-none gap-x-8" data-fade>
+          <!-- Service 1 -->
+          <div class="relative flex flex-col bg-gray-50/60 border border-slate-100 rounded-xl p-6 group hover:shadow-lg transition">
+            <div class="flex items-center justify-center size-12 rounded-lg bg-blue-100 mb-4">
+              <svg class="h-7 w-7 text-blue-700" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                <path d="M21 16V8a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8m18 0a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2m18 0v0Z" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M9 11V9h6v2m-3 4h.01" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3 class="font-urbanist text-xl font-semibold text-slate-900 mb-2">Diagnostics & Inspection</h3>
+            <p class="text-slate-700 mb-4 text-base">State-of-the-art computer diagnostics, emissions & safety checks, and multi-point inspections.</p>
+            <span class="mt-auto font-medium text-blue-700 group-hover:underline transition">Learn More &rarr;</span>
+          </div>
+          <!-- Service 2 -->
+          <div class="relative flex flex-col bg-gray-50/60 border border-slate-100 rounded-xl p-6 group hover:shadow-lg transition">
+            <div class="flex items-center justify-center size-12 rounded-lg bg-blue-100 mb-4">
+              <svg class="h-7 w-7 text-blue-700" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                <path d="M3.98 8.223A6 6 0 1 1 12 18a6 6 0 0 1-8.02-9.777Zm0 0l3.06 3.06M20.02 8.223l-3.06 3.06" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3 class="font-urbanist text-xl font-semibold text-slate-900 mb-2">Engine & Electrical Repair</h3>
+            <p class="text-slate-700 mb-4 text-base">All engine, transmission, and electrical issues diagnosed and fixed by certified experts.</p>
+            <span class="mt-auto font-medium text-blue-700 group-hover:underline transition">Learn More &rarr;</span>
+          </div>
+          <!-- Service 3 -->
+          <div class="relative flex flex-col bg-gray-50/60 border border-slate-100 rounded-xl p-6 group hover:shadow-lg transition">
+            <div class="flex items-center justify-center size-12 rounded-lg bg-blue-100 mb-4">
+              <svg class="h-7 w-7 text-blue-700" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                <path d="M6 19v-2M6 13V8a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2M6 19a2 2 0 0 1-2-2v-1.5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H6Z" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3 class="font-urbanist text-xl font-semibold text-slate-900 mb-2">Preventive Maintenance</h3>
+            <p class="text-slate-700 mb-4 text-base">Oil & filter changes, brake service, suspension, A/C, tires, and more for long-term reliability.</p>
+            <span class="mt-auto font-medium text-blue-700 group-hover:underline transition">Learn More &rarr;</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="bg-white py-20" id="about">
+      <div class="max-w-7xl mx-auto px-4 md:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+          <div data-fade>
+            <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800&q=80"
+                  alt="Auto service garage"
+                  class="w-full h-64 md:h-80 object-cover rounded-xl shadow" />
+          </div>
+          <div class="flex flex-col items-start" data-fade>
+            <h2 class="font-urbanist text-3xl font-bold text-slate-900 mb-4">Why Riga Auto Serviss?</h2>
+            <p class="mb-5 text-lg text-slate-700">
+              Riga Auto Serviss has proudly served drivers in Latvia for over 15 years.<br>
+              We combine advanced tools with a friendly, honest approach—making sure every repair is safe, affordable, and transparent.
+            </p>
+            <dl class="grid grid-cols-1 gap-y-6 text-left sm:grid-cols-2 w-full">
+              <div class="flex flex-col gap-y-1">
+                <dt class="text-base text-slate-500">Years of Experience</dt>
+                <dd class="order-first text-2xl font-bold text-blue-800 tracking-tight">15+</dd>
+              </div>
+              <div class="flex flex-col gap-y-1">
+                <dt class="text-base text-slate-500">Cars Serviced</dt>
+                <dd class="order-first text-2xl font-bold text-blue-800 tracking-tight">12,000+</dd>
+              </div>
+              <div class="flex flex-col gap-y-1">
+                <dt class="text-base text-slate-500">Average Turnaround</dt>
+                <dd class="order-first text-2xl font-bold text-blue-800 tracking-tight">24h</dd>
+              </div>
+              <div class="flex flex-col gap-y-1">
+                <dt class="text-base text-slate-500">Customer Satisfaction</dt>
+                <dd class="order-first text-2xl font-bold text-blue-800 tracking-tight">99%</dd>
+              </div>
+            </dl>
+            <a href="#contact" class="mt-8 rounded-lg bg-blue-700 px-6 py-3 text-base font-semibold text-white shadow hover:bg-blue-800 transition">
+              Schedule Your Visit
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery / Secondary image section -->
+    <section class="bg-white pt-4 pb-20">
+      <div class="max-w-6xl mx-auto px-4 md:px-8 flex flex-col md:flex-row gap-6" data-fade>
+        <img src="https://images.unsplash.com/photo-1511918984145-48de785d4c4e?w=800&q=80"
+             alt="Car mechanic under the hood"
+             class="w-full md:w-2/3 h-64 md:h-96 object-cover rounded-xl shadow-md">
+        <div class="md:w-1/3 flex flex-col justify-center">
+          <h3 class="font-urbanist text-2xl font-semibold text-slate-900 mb-4">Modern Facilities</h3>
+          <p class="text-slate-700 mb-4">
+            Clean, comfortable lounge, Wi-Fi, and convenient location near city center. Your car and comfort are our priorities.
+          </p>
+          <a href="#contact" class="rounded-lg bg-blue-700 px-5 py-2.5 text-base font-semibold text-white shadow hover:bg-blue-800 transition self-start">
+            Get Directions
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="relative isolate bg-gradient-to-b from-blue-50/50 to-white px-4 py-24 sm:py-32 md:px-8 border-t border-slate-100">
+      <div class="max-w-2xl mx-auto text-center mb-10" data-fade>
+        <h2 class="font-urbanist text-4xl font-bold text-slate-900">Get in Touch</h2>
+        <p class="mt-3 text-lg text-slate-700">
+          Book an appointment, request a quote, or ask a question. Our team will reply within 1 business hour.
+        </p>
+      </div>
+      <form action="#" method="POST" class="mx-auto max-w-xl bg-white/90 rounded-xl shadow px-6 py-10 space-y-6" data-fade>
+        <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+          <div>
+            <label for="first-name" class="block text-sm font-semibold text-slate-700">First name</label>
+            <input id="first-name" name="first-name" type="text" autocomplete="given-name"
+                   class="mt-2 block w-full rounded-md bg-white border border-slate-200 px-3 py-2 text-base text-slate-900 placeholder:text-gray-400 focus:ring-2 focus:ring-blue-400 outline-none transition"/>
+          </div>
+          <div>
+            <label for="last-name" class="block text-sm font-semibold text-slate-700">Last name</label>
+            <input id="last-name" name="last-name" type="text" autocomplete="family-name"
+                   class="mt-2 block w-full rounded-md bg-white border border-slate-200 px-3 py-2 text-base text-slate-900 placeholder:text-gray-400 focus:ring-2 focus:ring-blue-400 outline-none transition"/>
+          </div>
+        </div>
+        <div>
+          <label for="email" class="block text-sm font-semibold text-slate-700">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email"
+                 class="mt-2 block w-full rounded-md bg-white border border-slate-200 px-3 py-2 text-base text-slate-900 placeholder:text-gray-400 focus:ring-2 focus:ring-blue-400 outline-none transition"/>
+        </div>
+        <div>
+          <label for="phone" class="block text-sm font-semibold text-slate-700">Phone <span class="text-slate-400 text-xs">(optional)</span></label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel"
+                 class="mt-2 block w-full rounded-md bg-white border border-slate-200 px-3 py-2 text-base text-slate-900 placeholder:text-gray-400 focus:ring-2 focus:ring-blue-400 outline-none transition"/>
+        </div>
+        <div>
+          <label for="message" class="block text-sm font-semibold text-slate-700">Message</label>
+          <textarea id="message" name="message" rows="4"
+                    class="mt-2 block w-full rounded-md bg-white border border-slate-200 px-3 py-2 text-base text-slate-900 placeholder:text-gray-400 focus:ring-2 focus:ring-blue-400 outline-none transition"></textarea>
+        </div>
+        <div>
+          <button type="submit" class="w-full rounded-lg bg-blue-700 px-6 py-3 text-base font-semibold text-white shadow hover:bg-blue-800 transition">
+            Send Message
+          </button>
+        </div>
+        <p class="text-xs text-slate-500 pt-2">By submitting, you agree to our <a href="#" class="text-blue-700 underline hover:text-blue-900">privacy policy</a>.</p>
+      </form>
+      <div class="max-w-xl mx-auto mt-14 text-slate-600 text-center space-y-2 text-sm" data-fade>
+        <p class="font-semibold">Riga Auto Serviss</p>
+        <p>Brašmas iela 3, Riga, LV-1005, Latvia</p>
+        <p>Mon–Fri 8:00–19:00 • Sat 9:00–15:00 • Sun closed</p>
+        <p>
+          <a href="tel:+37120022222" class="text-blue-700 hover:underline">+371 20022222</a>
+          &nbsp;|&nbsp;
+          <a href="mailto:info@autoserviss.lv" class="text-blue-700 hover:underline">info@autoserviss.lv</a>
+        </p>
+        <p>
+          <a href="https://www.google.com/maps?q=Riga+Auto+Serviss+Brašmas+iela+3" target="_blank" class="text-blue-700 hover:underline">
+            View on Google Maps &rarr;
+          </a>
+        </p>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-100 pt-8 pb-4 text-center text-slate-500 text-sm mt-8">
+      <div class="max-w-7xl mx-auto px-4 md:px-8 flex flex-col md:flex-row items-center justify-between gap-3">
+        <div class="font-urbanist font-semibold text-blue-900">Riga Auto Serviss</div>
+        <div>
+          &copy; <span id="year"></span> Riga Auto Serviss. All rights reserved.
+        </div>
+        <div>
+          <a href="#hero" class="text-blue-700 hover:underline">Back to top</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Mobile menu scripting & fade-in/scroll animation -->
+    <script>
+      // Mobile menu
+      const menu = document.getElementById('nav-menu');
+      document.getElementById('nav-toggle').onclick = () => menu.classList.remove('hidden');
+      document.getElementById('nav-close').onclick = () => menu.classList.add('hidden');
+      // Close on navigation click
+      menu.querySelectorAll('a').forEach(link => link.onclick = () => menu.classList.add('hidden'));
+      
+      // GSAP fade in
+      gsap.utils.toArray('[data-fade]').forEach((el, idx) => {
+        gsap.from(el, {
+          opacity: 0,
+          y: 30,
+          duration: 0.85,
+          delay: idx * 0.10 + .08,
+          scrollTrigger: {
+            trigger: el,
+            start: 'top 90%',
+          }
+        });
+      });
+      // Set copyright year
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>
